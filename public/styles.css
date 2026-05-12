@@ -1,0 +1,268 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --ink: #202124;
+  --muted: #68635d;
+  --line: #d7cbb8;
+  --panel: #fffaf0;
+  --accent: #2f6f5e;
+  --accent-dark: #255a4d;
+  --danger: #a44b3f;
+  --board: #d8a85f;
+  --board-line: #6c4a24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.panel,
+.game {
+  width: 100%;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--ink);
+  padding: 0 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 111, 94, 0.16);
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #e6dac8;
+  color: var(--ink);
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.primary-button {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+.primary-button:active {
+  background: var(--accent-dark);
+}
+
+.join-row {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.icon-button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #eadfce;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.room-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#roomCodeText {
+  display: block;
+  margin-top: 2px;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+.players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.player {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px;
+}
+
+.player-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.player-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stone-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.stone-dot.black {
+  background: #181818;
+}
+
+.stone-dot.white {
+  background: #fff;
+}
+
+.message {
+  min-height: 38px;
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  width: min(calc(100vw - 32px), 528px);
+  aspect-ratio: 1;
+  border: 2px solid var(--board-line);
+  background-color: var(--board);
+  background-image:
+    linear-gradient(var(--board-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--board-line) 1px, transparent 1px);
+  background-size: calc(100% / 14) calc(100% / 14);
+  background-position: center;
+  box-shadow: 0 10px 24px rgba(56, 39, 20, 0.16);
+}
+
+.cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+
+.cell::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+}
+
+.cell.black::after {
+  background: radial-gradient(circle at 34% 28%, #555, #111 64%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.cell.white::after {
+  background: radial-gradient(circle at 32% 26%, #fff, #e8e0d3 72%);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding-inline: 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .join-row {
+    grid-template-columns: 1fr 82px;
+  }
+
+  .board {
+    width: calc(100vw - 24px);
+  }
+}
